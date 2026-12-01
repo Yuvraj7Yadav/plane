@@ -69,7 +69,7 @@ from plane.utils.grouper import (
     issue_queryset_grouper,
 )
 from plane.utils.host import base_host
-from plane.utils.serializers import writable_data
+from plane.utils.serializers import issue_relation_snapshot, writable_data
 from plane.utils.issue_filters import issue_filters
 from plane.utils.order_queryset import order_issue_queryset
 from plane.utils.paginator import GroupedOffsetPaginator, SubGroupedOffsetPaginator
@@ -701,6 +701,7 @@ class IssueViewSet(BaseViewSet):
                     model_name="issue",
                     model_id=str(serializer.data.get("id", None)),
                     requested_data=accepted_data,
+                    updated_instance=issue_relation_snapshot(issue, accepted_data),
                     current_instance=current_instance,
                     actor_id=request.user.id,
                     slug=slug,

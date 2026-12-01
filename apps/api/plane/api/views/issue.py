@@ -91,7 +91,7 @@ from plane.utils.order_queryset import (
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
 from .base import BaseAPIView
 from plane.utils.host import base_host
-from plane.utils.serializers import writable_data
+from plane.utils.serializers import issue_relation_snapshot, writable_data
 from plane.utils.issue_relation_mapper import get_actual_relation
 from plane.bgtasks.webhook_task import model_activity
 from plane.app.permissions import ROLE
@@ -755,6 +755,7 @@ class IssueDetailAPIEndpoint(BaseAPIView):
                         model_name="issue",
                         model_id=str(issue.id),
                         requested_data=accepted_data,
+                        updated_instance=issue_relation_snapshot(issue, accepted_data),
                         current_instance=current_instance,
                         actor_id=request.user.id,
                         slug=slug,
@@ -890,6 +891,7 @@ class IssueDetailAPIEndpoint(BaseAPIView):
                 model_name="issue",
                 model_id=str(pk),
                 requested_data=accepted_data,
+                updated_instance=issue_relation_snapshot(issue, accepted_data),
                 current_instance=current_instance,
                 actor_id=request.user.id,
                 slug=slug,
